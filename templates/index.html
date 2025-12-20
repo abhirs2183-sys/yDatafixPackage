@@ -18,7 +18,7 @@
             <img src="{{ url_for('static', filename='images/logo.png') }}" alt="yDatafix Logo" class="logo">
             <div class="brand">
                 <span class="brand-name">yDatafix</span>
-                <span class="brand-tagline">Package in second</span>
+                <span class="brand-tagline">Package in seconds</span>
             </div>
         </div>
         <div class="header-right">
@@ -32,11 +32,11 @@
     <main>
         <section class="hero">
             <h1 class="hero-title">SQL Datafix<br><span class="cyan">Package Maker</span></h1>
-            <p class="hero-subtitle">Professional MS SQL Server package generator for Yardi</p>
-            <p class="hero-tagline">Package in second</p>
+            <p class="hero-subtitle">Datafix package generator for Yardi Systems</p>
+            <p class="hero-tagline">Package in seconds</p>
             <div class="hero-buttons">
                 <a href="#upload-section" class="btn btn-yellow"><i class="fas fa-plus-circle"></i> Create Package Now</a>
-                <a href="#upload-section" class="btn btn-outline">Learn More</a>
+                <a href="#" class="btn btn-outline" onclick="event.preventDefault();">Learn More</a>
             </div>
             <div class="scroll-indicator">
                 <i class="fas fa-chevron-down"></i>
@@ -84,16 +84,19 @@
         </section>
 
         <section class="credits-section">
-            <div class="credits-badge"><i class="fas fa-heart"></i> Credits</div>
-            <p class="credits-text">"Credits to the guides who supported me,<br>and to every hand that held mine along the way.<br>Complaints, however, may find their way to me<br>through the box below."</p>
+            <div class="credits-badge"><i class="fas fa-heart"></i> Feedback</div>
+            <p class="credits-text">Your feedback helps us improve and deliver better solutions. Share your thoughts with us</p>
             
             <div class="feedback-card">
-                <h3 class="feedback-title">Report an Issue</h3>
+                <h3 class="feedback-title">Share Your Feedback</h3>
                 <p class="feedback-subtitle">Found a bug or have suggestions? Let us know!</p>
                 <textarea id="feedbackText" class="feedback-textarea" placeholder="Describe your issue or share your feedback..."></textarea>
                 <button class="btn btn-yellow btn-full" id="submitFeedback"><i class="fas fa-paper-plane"></i> Submit Feedback</button>
                 <div class="feedback-success" id="feedbackSuccess" style="display: none;">
                     <i class="fas fa-check-circle"></i> Thank you for your feedback!
+                </div>
+                <div class="validation-message" id="validationMessage" style="display: none;">
+                    <i class="fas fa-info-circle"></i> Kindly validate the package at your end to ensure it is accurate.
                 </div>
             </div>
         </section>
@@ -106,10 +109,10 @@
                     <img src="{{ url_for('static', filename='images/logo.png') }}" alt="yDatafix Logo">
                     <div>
                         <span class="brand-name">yDatafix</span>
-                        <span class="brand-tagline">Package in second</span>
+                        <span class="brand-tagline">Package in seconds</span>
                     </div>
                 </div>
-                <p class="footer-description">Professional SQL datafix package maker and generator for MS SQL Server and Yardi systems. Create packages instantly with our powerful tool.</p>
+                <p class="footer-description">This professional SQL datafix generator is designed to simplify package creation for Yardi softwares, with instant processing at fingertips</p>
                 <div class="social-icons">
                     <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
                     <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
@@ -118,29 +121,18 @@
                 </div>
             </div>
             <div class="footer-links">
-                <div class="footer-column">
-                    <h4>Product</h4>
-                    <a href="#upload-section">Upload Tool</a>
-                </div>
-                <div class="footer-column">
-                    <h4>Company</h4>
-                    <a href="#">About</a>
-                    <a href="#credits-section">Contact</a>
-                </div>
-                <div class="footer-column">
-                    <h4>Legal</h4>
-                    <a href="#">Privacy</a>
-                    <a href="#">Terms</a>
-                </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 yDatafix. All rights reserved.</p>
+            <div class="footer-info">
+                <p>&copy; 2025 yDatafix. All rights reserved. | Version 1.02 | This site was last updated on December 20, 2025</p>
+                <p class="maintenance-notice"><i class="fas fa-exclamation-triangle"></i> Please note: The site will be under maintenance every Saturday from 9:30 PM to 10:00 PM IST. We appreciate your patience</p>
+            </div>
             <div class="footer-badges">
                 <span class="footer-badge"><i class="fas fa-database"></i> MS SQL Server</span>
                 <span class="footer-badge"><i class="fas fa-check-circle"></i> Yardi Compatible</span>
             </div>
-            <p class="made-with">Made with <span class="heart">❤️</span> by Giriraj Parik</p>
+            <p class="made-with">Developed by Giriraj Parik</p>
         </div>
     </footer>
 
