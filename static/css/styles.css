@@ -683,34 +683,16 @@ body.light-mode {
     color: var(--primary-cyan);
 }
 
-.footer-info {
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.footer-info p {
-    font-size: 0.85rem;
-    opacity: 0.8;
-    margin-bottom: 0.5rem;
-}
-
-.maintenance-notice {
-    font-size: 0.8rem;
-    opacity: 0.7;
-    line-height: 1.5;
-}
-
 .footer-bottom {
     max-width: 1200px;
     margin: 0 auto;
     padding-top: 2rem;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 2rem;
     align-items: center;
-    gap: 1rem;
-    text-align: center;
     font-size: 0.85rem;
-    opacity: 0.7;
+    opacity: 0.8;
 }
 
 .dark-mode .footer-bottom {
@@ -719,6 +701,48 @@ body.light-mode {
 
 .light-mode .footer-bottom {
     border-top: 1px solid var(--border-light);
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-left p {
+    margin: 0;
+}
+
+.footer-middle {
+    text-align: center;
+}
+
+.footer-middle p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+.version-text {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.version-number {
+    cursor: help;
+    transition: color 0.3s ease;
+}
+
+.dark-mode .version-number:hover {
+    color: var(--primary-cyan);
+}
+
+.light-mode .version-number:hover {
+    color: var(--primary-cyan);
 }
 
 .footer-badges {
@@ -749,6 +773,16 @@ body.light-mode {
 
     .footer-links {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .footer-right {
+        text-align: center;
     }
 }
 
