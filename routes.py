@@ -6,6 +6,20 @@ from flask import render_template, request, jsonify, send_file
 from app import app
 from sql_processor import process_pkg_file
 
+
+def log_user_activity(created_by, case_id):
+    """Log user activity to User_Logs.txt"""
+    ist = pytz.timezone('Asia/Kolkata')
+    timestamp = datetime.now(ist).strftime('%Y-%m-%d %H:%M:%S IST')
+    
+    log_entry = f"Created by: {created_by} | Case#: {case_id} | Timestamp: {timestamp}\n"
+    
+    try:
+        with open('User_Logs.txt', 'a', encoding='utf-8') as f:
+            f.write(log_entry)
+    except Exception as e:
+        logging.error(f"Failed to write to User_Logs.txt: {str(e)}")
+
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -28,6 +42,10 @@ def upload_file():
         
         if 'error' in result:
             return jsonify({'error': result['error']}), 400
+        
+        # Log user activity
+        if 'created_by' in result and 'case_id' in result:
+            log_user_activity(result['created_by'], result['case_id'])
         
         return jsonify({
             'success': True,

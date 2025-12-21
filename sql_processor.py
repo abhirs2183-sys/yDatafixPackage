@@ -19,7 +19,8 @@ def process_pkg_file(content):
     return {
         'filename': f"Case#{metadata['case_id']}#Datafix.pkg",
         'content': output,
-        'case_id': metadata['case_id']
+        'case_id': metadata['case_id'],
+        'created_by': metadata['created_by']
     }
 
 
