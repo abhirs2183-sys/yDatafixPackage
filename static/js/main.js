@@ -103,15 +103,6 @@ document.addEventListener('DOMContentLoaded', function() {
             generatedFilename = data.filename;
             resultFilename.textContent = data.filename;
             result.style.display = 'block';
-            
-            // Show validation message
-            const validationMessage = document.getElementById('validationMessage');
-            if (validationMessage) {
-                validationMessage.style.display = 'flex';
-                setTimeout(() => {
-                    validationMessage.style.display = 'none';
-                }, 4000);
-            }
         })
         .catch(err => {
             processing.style.display = 'none';
@@ -137,6 +128,15 @@ document.addEventListener('DOMContentLoaded', function() {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        
+        // Show validation message for 5 seconds after download
+        const validationMessage = document.getElementById('validationMessage');
+        if (validationMessage) {
+            validationMessage.style.display = 'flex';
+            setTimeout(() => {
+                validationMessage.style.display = 'none';
+            }, 5000);
+        }
     });
 
     submitFeedback.addEventListener('click', function() {

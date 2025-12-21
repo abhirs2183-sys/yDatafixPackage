@@ -720,6 +720,16 @@ body.light-mode {
     color: #e74c3c;
 }
 
+.sample-link {
+    text-decoration: none;
+    color: var(--primary-cyan);
+    transition: opacity 0.3s ease;
+}
+
+.sample-link:hover {
+    opacity: 0.8;
+}
+
 @media (max-width: 768px) {
     .hero-title {
         font-size: 2.5rem;
