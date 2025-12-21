@@ -120,7 +120,9 @@
                     <a href="mailto:girirajpariks@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
-            <div class="footer-links">
+            <div class="footer-sample">
+                <a href="{{ url_for('static', filename='Raw#Datafix.pkg') }}" class="btn btn-yellow" download="Raw#Datafix.pkg"><i class="fas fa-download"></i> Download sample input</a>
+                <img src="{{ url_for('static', filename='images/sample-preview.png') }}" alt="Sample Input File Format" class="sample-preview-img">
             </div>
         </div>
         <div class="footer-bottom">
@@ -129,7 +131,7 @@
                 <span class="footer-badge"><i class="fas fa-database"></i> MS SQL Server</span>
                 <span class="footer-badge"><i class="fas fa-check-circle"></i> Yardi Compatible</span>
             </div>
-            <p class="made-with">Developed by Giriraj Parik | Version 1.02 | <a href="{{ url_for('static', filename='Raw#Datafix.pkg') }}" class="sample-link" download="Raw#Datafix.pkg">Sample Input File</a></p>
+            <p class="made-with">Developed by Giriraj Parik | Version 1.02</p>
         </div>
     </footer>
 

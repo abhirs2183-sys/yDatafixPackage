@@ -593,9 +593,23 @@ body.light-mode {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 2fr 3fr;
+    grid-template-columns: 1fr 1fr;
     gap: 4rem;
     margin-bottom: 3rem;
+}
+
+.footer-sample {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.sample-preview-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
 }
 
 .footer-logo {
@@ -720,15 +734,6 @@ body.light-mode {
     color: #e74c3c;
 }
 
-.sample-link {
-    text-decoration: none;
-    color: var(--primary-cyan);
-    transition: opacity 0.3s ease;
-}
-
-.sample-link:hover {
-    opacity: 0.8;
-}
 
 @media (max-width: 768px) {
     .hero-title {
