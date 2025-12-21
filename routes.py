@@ -5,7 +5,6 @@ import pytz
 from flask import render_template, request, jsonify, send_file
 from app import app
 from sql_processor import process_pkg_file
-from flask import send_from_directory, abort 
 
 
 def log_user_activity(created_by, case_id):
@@ -106,8 +105,3 @@ def submit_feedback():
             return jsonify({'error': 'Failed to submit feedback'}), 500
     
     return jsonify({'success': True, 'message': 'Thank you for your feedback!'})
-
-@app.route('/public/<path:filename>') #edited
-def public(filename): #edited
-    # On Replit → redirect to Flask static
-    return app.send_static_file(filename) #edited
