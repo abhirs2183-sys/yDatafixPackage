@@ -153,6 +153,11 @@ body.light-mode {
     justify-content: center;
 }
 
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
 .hero {
     min-height: 100vh;
     display: flex;
