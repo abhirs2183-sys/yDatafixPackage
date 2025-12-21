@@ -20,7 +20,7 @@ def process_pkg_file(content):
     metadata = parse_metadata(lines)
     if 'error' in metadata:
         return metadata
-    log_usage(metadata['created_by'], metadata['case_id'])  #edited
+    #log_usage(metadata['created_by'], metadata['case_id'])  #edited
     sql_queries = extract_sql_queries(lines)
     if not sql_queries:
         return {'error': 'No SQL queries found in the file'}
