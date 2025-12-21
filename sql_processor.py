@@ -2,6 +2,17 @@ import re
 from datetime import datetime
 import pytz
 
+import os  #edited
+
+
+def log_usage(created_by, case_id):  #edited
+    os.makedirs("logs", exist_ok=True)  #edited
+    #edited
+    with open("logs/usage.txt", "a", encoding="utf-8") as f:  #edited
+        f.write(  #edited
+            f"{datetime.now()} | Created By: {created_by} | Case#: {case_id}\n"
+        )  #edited
+
 
 def process_pkg_file(content):
     lines = content.strip().split('\n')
@@ -9,7 +20,7 @@ def process_pkg_file(content):
     metadata = parse_metadata(lines)
     if 'error' in metadata:
         return metadata
-
+    log_usage(metadata['created_by'], metadata['case_id'])  #edited
     sql_queries = extract_sql_queries(lines)
     if not sql_queries:
         return {'error': 'No SQL queries found in the file'}
@@ -273,44 +284,48 @@ def generate_update_backup(query, case_id):
 #         }
 
 #     return None
-    
-def extract_update_table_info(query): #edited
-    query_single = ' '.join(query.split()) #edited
+
+
+def extract_update_table_info(query):  #edited
+    query_single = ' '.join(query.split())  #edited
     # --- 1. locate UPDATE <table> SET --- #edited
-    m = re.search(r'update\s+(\w+)\s+set\s+', query_single, re.IGNORECASE) #edited
-    if not m: #edited
-        return None #edited
+    m = re.search(r'update\s+(\w+)\s+set\s+', query_single,
+                  re.IGNORECASE)  #edited
+    if not m:  #edited
+        return None  #edited
+
+
 #edited
-    table_name = m.group(1) #edited
-    set_start = m.end() #edited
-#edited
+    table_name = m.group(1)  #edited
+    set_start = m.end()  #edited
+    #edited
     # --- 2. find WHERE at depth 0 (not inside parentheses) --- #edited
-    depth = 0 #edited
-    where_pos = None #edited
-#edited
-    for i in range(set_start, len(query_single)): #edited
-        c = query_single[i] #edited
-        if c == '(': #edited
-            depth += 1 #edited
-        elif c == ')': #edited
-            depth -= 1 #edited
-        elif depth == 0 and query_single[i:i+6].lower() == 'where ': #edited
-            where_pos = i #edited
-            break #edited
+    depth = 0  #edited
+    where_pos = None  #edited
     #edited
-    if where_pos is None: #edited
+    for i in range(set_start, len(query_single)):  #edited
+        c = query_single[i]  #edited
+        if c == '(':  #edited
+            depth += 1  #edited
+        elif c == ')':  #edited
+            depth -= 1  #edited
+        elif depth == 0 and query_single[i:i + 6].lower() == 'where ':  #edited
+            where_pos = i  #edited
+            break  #edited
+    #edited
+    if where_pos is None:  #edited
         # no WHERE found at depth 0 → no outer WHERE #edited
-        set_clause = query_single[set_start:].strip() #edited
-        where_clause = '' #edited
-    else: #edited
-        set_clause = query_single[set_start:where_pos].strip() #edited
-        where_clause = query_single[where_pos:].strip() #edited
+        set_clause = query_single[set_start:].strip()  #edited
+        where_clause = ''  #edited
+    else:  #edited
+        set_clause = query_single[set_start:where_pos].strip()  #edited
+        where_clause = query_single[where_pos:].strip()  #edited
     #edited
-    return { #edited
-        'table_name': table_name, #edited
-        'set_clause': set_clause, #edited
-        'where_clause': where_clause #edited
-    } #edited
+    return {  #edited
+        'table_name': table_name,  #edited
+        'set_clause': set_clause,  #edited
+        'where_clause': where_clause  #edited
+    }  #edited
 
 
 def parse_set_clause(set_clause):
