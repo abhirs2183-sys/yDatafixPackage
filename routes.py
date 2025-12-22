@@ -5,7 +5,6 @@ import pytz
 from flask import render_template, request, jsonify, send_file
 from app import app
 from sql_processor import process_pkg_file
-from flask_cors import cors
 
 
 def log_user_activity(created_by, case_id):

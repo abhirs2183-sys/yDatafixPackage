@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function() {
         submitFeedback.disabled = true;
         submitFeedback.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
 
-        fetch('https://datafix-assembler--girirajparik8.replit.app/feedback', {
+        fetch('/feedback', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
